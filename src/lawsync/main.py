@@ -39,7 +39,10 @@ async def health_check():
     """Simple liveness probe."""
     return {"status": "ok", "service": "lawsync-api"}
 
+from lawsync.api.routes.scraping import router as scraping_router
+from lawsync.api.routes.documents import router as documents_router
+from lawsync.api.routes.forms import router as forms_router
 
-# Future routers will be included here under /api/v1
-# from lawsync.api.routes import ...
-# app.include_router(..., prefix="/api/v1")
+app.include_router(scraping_router, prefix="/api/v1")
+app.include_router(documents_router, prefix="/api/v1")
+app.include_router(forms_router, prefix="/api/v1")
